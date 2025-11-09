@@ -1,0 +1,56 @@
+{
+  "$schema": "https://www.raycast.com/schemas/extension.json",
+  "name": "raycast-sql-dev",
+  "title": "raycast-sql-dev",
+  "description": "Tool For development",
+  "icon": "rubik-logo.png",
+  "author": "go_dima",
+  "license": "MIT",
+  "commands": [
+    {
+      "name": "fetch-slug",
+      "title": "Fetch Slug",
+      "description": "Get tenant slug from ID",
+      "mode": "view"
+    },
+    {
+      "name": "fetch-tenant",
+      "title": "Fetch Tenant",
+      "description": "Get tenant data",
+      "mode": "view"
+    }
+  ],
+  "preferences": [
+    {
+      "type": "password",
+      "name": "connectionString",
+      "description": "Postgres connection string",
+      "placeholder": "postgresql://user:pwd@host:IP/dbname",
+      "required": true,
+      "title": "Postgres Connection Details"
+    }
+  ],
+  "dependencies": {
+    "@raycast/api": "^1.51.0",
+    "@raycast/utils": "^1.6.1",
+    "axios": "^1.4.0",
+    "pg": "^8.12.0"
+  },
+  "devDependencies": {
+    "@raycast/eslint-config": "1.0.5",
+    "@types/node": "18.8.3",
+    "@types/pg": "^8.11.6",
+    "@types/react": "18.0.9",
+    "eslint": "^7.32.0",
+    "prettier": "^2.8.8",
+    "typescript": "^4.4.3"
+  },
+  "scripts": {
+    "build": "ray build -e dist",
+    "dev": "ray develop",
+    "fix-lint": "ray lint --fix",
+    "lint": "ray lint",
+    "publish": "npx @raycast/api@latest publish",
+    "prettify-all": "prettier '**/*' --write --ignore-unknown"
+  }
+}
